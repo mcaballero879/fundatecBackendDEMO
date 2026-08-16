@@ -12,10 +12,20 @@ const app = express();
 const PORT = process.env.PORT;
 
 // Middlewares
-app.use(cors({
-  origin: ['https://fundatec-demo.vercel.app', 'http://localhost:5173'],
-  credentials: true
-}));
+const corsOptions = {
+  origin: [
+    'https://fundatec-demo.vercel.app',
+    'http://localhost:5173'
+  ],
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+};
+
+app.use(cors(corsOptions));
+
+// Responder explícitamente las solicitudes preflight
+app.options(/.*/, cors(corsOptions));
 app.use(express.json());
 
 // Rutas
