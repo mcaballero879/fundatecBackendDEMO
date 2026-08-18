@@ -10,6 +10,20 @@ export const getUserService = async() => {
     }
 }
 
+// Obtener 1
+// Obtener un usuario por ID
+export const getOneUserService = async (id) => {
+    try {
+        const user = await User.findById(id);
+        if (!user) {
+            throw new Error("Usuario no encontrado.");
+        }
+        return user;
+    } catch (error) {
+        throw new Error(error.message);
+    }
+};
+
 export const createUserService = async (userData) => {
     const { name, DNI, email, password, role } = userData;
 
@@ -42,7 +56,6 @@ export const createUserService = async (userData) => {
     return savedUser;
 };
 
-// Nueva función de servicio para el Login
 export const loginUserService = async ({ email, DNI, password }) => {
     if (!email || !DNI || !password) {
         throw new Error("Se requiere correo, DNI y contraseña para iniciar sesión.");
@@ -61,4 +74,21 @@ export const loginUserService = async ({ email, DNI, password }) => {
     }
 
     return user;
+};
+
+// Actualizar usuario
+export const updateUserService = async (id, userData) => {
+    if (userData.password) {
+        const saltRounds = 10;
+        userData.password = await bcrypt.hash(userData.password, saltRounds);
+    }
+    const updatedUser = await User.findByIdAndUpdate(id, userData, { new: true, runValidators: true });
+    if (!updatedUser) throw new Error("Usuario no encontrado");
+    return updatedUser;
+};
+// Eliminar usuario definitivamente
+export const deleteDefinitiveService = async (id) => {
+    const deletedUser = await User.findByIdAndDelete(id);
+    if (!deletedUser) throw new Error("Usuario no encontrado");
+    return deletedUser;
 };

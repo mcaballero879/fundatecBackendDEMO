@@ -12,6 +12,6 @@ routerUsuarios
 .post("/usuarios/login", loginControllerUser)
 .put("/usuarios/:id",putUserController)
 .delete("/usuarios/:id",deleteUserController)
-.delete("/usuarios/definitivo:id",definitiveDeleteUserController)
+.delete("/usuarios/definitivo/:id",definitiveDeleteUserController)
 
 export default routerUsuarios

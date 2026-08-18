@@ -28,6 +28,11 @@ const userSchema = new mongoose.Schema({
         type: String, 
         default: 'student', // Puede ser student, teacher, admin, etc.
         enum: ['student', 'teacher', 'admin'] 
+    },
+    subject: { 
+        type: String, 
+        default: '', // Campo opcional para almacenar la materia asignada al profesor
+        trim: true 
     }
 }, {
     timestamps: true // Agrega automáticamente createdAt y updatedAt
